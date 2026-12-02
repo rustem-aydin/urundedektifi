@@ -47,6 +47,8 @@ function AccountSlot({ variant }: { variant: 'desktop' | 'mobile' }) {
   return (
     <>
       <noscript>
+        {/* JS kapalıyken Link hidrasyon bekler; burada düz bağlantı bilinçli. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/giris" className={cn(ACCOUNT_BUTTON, size)}>
           <span className="lg:hidden">Giriş</span>
           <span className="hidden lg:inline">Giriş yap</span>
