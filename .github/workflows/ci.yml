@@ -57,10 +57,5 @@ jobs:
       - name: Integration and unit tests
         run: pnpm test:int
 
-      # Boş CI veritabanına repodaki üretim migration'larını uygular; build'in
-      # statik üretimi şemasız veritabanına düşmesin.
-      - name: Apply migrations
-        run: pnpm payload migrate
-
       - name: Build
         run: pnpm build
