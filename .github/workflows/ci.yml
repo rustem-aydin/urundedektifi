@@ -1,17 +1,20 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   checks:
-    name: Typecheck, integration tests, lint
+    name: Typecheck, lint, tests, build
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17-alpine
@@ -48,8 +51,16 @@ jobs:
       - name: Typecheck
         run: pnpm exec tsc --noEmit
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Integration and unit tests
         run: pnpm test:int
 
-      - name: Lint
-        run: pnpm lint
+      # Boş CI veritabanına repodaki üretim migration'larını uygular; build'in
+      # statik üretimi şemasız veritabanına düşmesin.
+      - name: Apply migrations
+        run: pnpm payload migrate
+
+      - name: Build
+        run: pnpm build
